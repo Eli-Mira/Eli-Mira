@@ -1,32 +1,17 @@
-# EliMira
+# EliMira Builds (ELM)
 
-CS student at Culture & Science City, Egypt. Building gesture control, autonomous agents, and games.
+EliMira Builds is a software studio led by Eli and based in Egypt. Work is available in English and Arabic (EN/AR).
 
-## Building
+Contact: [elimirabuilds@gmail.com](mailto:elimirabuilds@gmail.com)  
+GitHub: [Eli-Mira](https://github.com/Eli-Mira)  
+Portfolio: [eli-mira.github.io](https://eli-mira.github.io)  
+Studio handle: @elimirabuilds
 
-- **[Gesture Control](https://github.com/Eli-Mira/gesture-control)**: hand-tracking desktop control (MediaPipe, OpenCV)
-- **[DevSquad Agent](https://github.com/Eli-Mira/dev-squad)**: multi-agent code review system (LangGraph)
-- **[Fruit Slicer](https://github.com/Eli-Mira/fruit-slicer)**: arcade game (pygame)
+## Projects
 
-## Learning
-
-Data Engineering, AI/ML Engineering, autonomous agents.
-
-## Goal
-
-Financial independence through code.
-
-## Tech Stack
-
-Python, SQL, PySide6, OpenCV, MediaPipe, pygame, Git, Linux.
-
-## GitHub Stats
-
-![EliMira's Stats](https://github-readme-stats.vercel.app/api?username=Eli-Mira&show_icons=true&theme=tokyonight)
-![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=Eli-Mira&layout=compact&theme=tokyonight)
-
-## Connect
-
-- [GitHub](https://github.com/Eli-Mira)
-- [LinkedIn](https://linkedin.com/in/eli-mira)
-- [Portfolio](https://eli-mira.github.io)
+- [Novara](https://github.com/Eli-Mira/novara-platform) — React and TypeScript workspace for student teams, tasks, hackathons, and a public scoreboard, with optional Supabase persistence.
+- [ERP Medical DMS](https://github.com/Eli-Mira/erp-medical-dms) — FastAPI and PostgreSQL application with a vanilla JavaScript PWA for sales, inventory, receivables, reports, and Arabic/English screens.
+- [HarnessXGate](https://github.com/Eli-Mira/HarnessXGate) — Python multi-engine AI router with a local dashboard, command-line interface, and MCP server.
+- [Hearth POS](https://github.com/Eli-Mira/hearth-pos) — Python and PySide6 restaurant point-of-sale codebase with order, checkout, kitchen, and manager screens.
+- [UpgradeAtlas](https://github.com/Eli-Mira/upgradeatlas) — laptop research and upgrade-planning app with a React frontend and Laravel API.
+- [EliLain-Intel-Public](https://github.com/Eli-Mira/EliLain-Intel-Public) — Python tracker for AI and technology sources that produces HTML reports.

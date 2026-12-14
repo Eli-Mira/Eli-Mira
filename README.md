@@ -5,13 +5,13 @@ EliMira Builds is a software studio led by Eli and based in Egypt. Work is avail
 Contact: [elimirabuilds@gmail.com](mailto:elimirabuilds@gmail.com)  
 GitHub: [Eli-Mira](https://github.com/Eli-Mira)  
 Portfolio: [eli-mira.github.io](https://eli-mira.github.io)  
-Studio handle: [@elimirabuilds](https://eli-mira.github.io/#contact)
+Instagram: [@elimirabuilds](https://instagram.com/elimirabuilds) · TikTok: [@elimira.builds.so](https://www.tiktok.com/@elimira.builds.so)
 
 ## Projects
 
 - [Novara](https://github.com/Eli-Mira/novara-platform) — React and TypeScript workspace for student teams, tasks, hackathons, and a public scoreboard, with optional Supabase persistence.
-- [ERP Medical DMS](https://github.com/Eli-Mira/erp-medical-dms) — FastAPI and PostgreSQL application with a vanilla JavaScript PWA for sales, inventory, receivables, reports, and Arabic/English screens.
-- [HarnessXGate](https://github.com/Eli-Mira/HarnessXGate) — Python multi-engine model router with a local dashboard, command-line interface, and MCP server.
-- [Hearth POS](https://github.com/Eli-Mira/hearth-pos) — Python and PySide6 restaurant point-of-sale codebase with order, checkout, kitchen, and manager screens.
-- [UpgradeAtlas](https://github.com/Eli-Mira/upgradeatlas) — laptop research and upgrade-planning app with a React frontend and Laravel API.
-- [EliLain-Intel-Public](https://github.com/Eli-Mira/EliLain-Intel-Public) — Python tracker for technology sources that produces HTML reports.
+- [ERP Medical DMS](https://github.com/Eli-Mira/erp-medical-dms) — FastAPI and PostgreSQL system with a bilingual Arabic/English PWA for pharmacy sales, inventory, receivables, and reporting.
+- [HarnessXGate](https://github.com/Eli-Mira/HarnessXGate) — Zero-dependency Python multi-engine model router with a local dashboard, CLI, and stdio MCP server.
+- [Hearth POS](https://github.com/Eli-Mira/hearth-pos) — Python and PySide6 desktop restaurant point-of-sale app with Argon2 PIN login, floor-plan ordering, split checkout, kitchen display, and SQLite/Alembic persistence.
+- [UpgradeAtlas](https://github.com/Eli-Mira/upgradeatlas) — Exact-SKU laptop research and upgrade-versus-replacement cost advisor built with React, Laravel 13, and PostgreSQL.
+- [EliLain-Intel-Public](https://github.com/Eli-Mira/EliLain-Intel-Public) — Python and Rust technology-source tracker with SSRF-guarded concurrent fetching, an offline-safe HTML briefing UI, and a `skills.sh` Skill Finder.

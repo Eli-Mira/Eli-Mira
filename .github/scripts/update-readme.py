@@ -1,51 +1,86 @@
 #!/usr/bin/env python3
-"""Update the project highlights section in the profile README."""
+"""Update the project highlights section in the GitHub profile README."""
 
+import json
 import os
 import re
-import json
+import sys
+import urllib.error
 import urllib.request
 
-def main():
-    token = os.environ.get('GITHUB_TOKEN')
+MAIN_PROJECTS = [
+    "novara-platform",
+    "erp-medical-dms",
+    "HarnessXGate",
+    "hearth-pos",
+    "upgradeatlas",
+    "EliLain-Intel-Public",
+]
+
+
+def fetch_repos(token: str) -> list[dict]:
+    url = "https://api.github.com/user/repos?per_page=100&sort=updated"
+    req = urllib.request.Request(
+        url,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "Eli-Mira-Profile-Sync",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            return data if isinstance(data, list) else []
+    except (urllib.error.URLError, urllib.error.HTTPError, json.JSONDecodeError, OSError) as exc:
+        print(f"Skipping README update due to GitHub API error: {exc}", file=sys.stderr)
+        return []
+
+
+def main() -> int:
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
     if not token:
-        print('No GITHUB_TOKEN provided')
-        return
+        print("No GITHUB_TOKEN provided; skipping update.")
+        return 0
 
-    url = 'https://api.github.com/user/repos?per_page=100&sort=updated'
-    req = urllib.request.Request(url, headers={
-        'Authorization': f'token {token}',
-        'Accept': 'application/vnd.github.v3+json',
-    })
-    with urllib.request.urlopen(req) as resp:
-        repos = json.loads(resp.read())
+    repos = fetch_repos(token)
+    if not repos:
+        return 0
 
-    main_projects = ['gesture-control', 'dev-squad', 'fruit-slicer']
+    by_name = {r.get("name"): r for r in repos if isinstance(r, dict) and not r.get("private")}
     project_lines = []
-    for repo in repos:
-        if repo['name'] in main_projects:
-            desc = repo.get('description') or 'No description'
-            project_lines.append(f'- **[{repo['name']}](https://github.com/Eli-Mira/{repo['name']})**: {desc}')
+    for name in MAIN_PROJECTS:
+        repo = by_name.get(name)
+        if not repo:
+            continue
+        desc = (repo.get("description") or "Software project").strip()
+        project_lines.append(f"- [{name}](https://github.com/Eli-Mira/{name}) — {desc}")
 
     if not project_lines:
-        print('No main projects found')
-        return
+        print("No matching public showcase repos returned; leaving README untouched.")
+        return 0
 
-    with open('README.md', 'r') as f:
-        content = f.read()
+    try:
+        with open("README.md", "r", encoding="utf-8") as f:
+            content = f.read()
+    except OSError as exc:
+        print(f"Failed to read README.md: {exc}", file=sys.stderr)
+        return 1
 
-    pattern = r'(## Building\n\n)(.*?)(\n## )'
-    replacement = f'\\1{'\\n'.join(project_lines)}\\3'
-    new_content = re.sub(pattern, replacement, content, flags=re.DOTALL)
+    pattern = r"(## Projects\n\n)(.*?)(\n## |\Z)"
+    replacement = r"\1" + "\n".join(project_lines) + r"\3"
+    new_content, count = re.subn(pattern, replacement, content, count=1, flags=re.DOTALL)
 
-    if new_content == content:
-        print('No changes needed')
-        return
+    if count == 0 or new_content == content:
+        print("No README changes needed.")
+        return 0
 
-    with open('README.md', 'w') as f:
+    with open("README.md", "w", encoding="utf-8", newline="\n") as f:
         f.write(new_content)
 
-    print(f'Updated {len(project_lines)} projects in README')
+    print(f"Updated {len(project_lines)} projects in README.md")
+    return 0
 
-if __name__ == '__main__':
-    main()
+
+if __name__ == "__main__":
+    raise SystemExit(main())

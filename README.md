@@ -5,7 +5,7 @@ EliMira Builds is a software studio led by Eli and based in Egypt. Work is avail
 Contact: [elimirabuilds@gmail.com](mailto:elimirabuilds@gmail.com)  
 GitHub: [Eli-Mira](https://github.com/Eli-Mira)  
 Portfolio: [eli-mira.github.io](https://eli-mira.github.io)  
-Instagram: [@elimirabuilds](https://instagram.com/elimirabuilds) · TikTok: [@elimira.builds.so](https://www.tiktok.com/@elimira.builds.so)
+Instagram: [@elimirabuilds](https://www.instagram.com/elimirabuilds/) · TikTok: [@elimira.builds](https://www.tiktok.com/@elimira.builds) · Facebook: [EliMira Builds](https://www.facebook.com/profile.php?id=61597677808571)
 
 ## Projects
 

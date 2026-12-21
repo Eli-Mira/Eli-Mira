@@ -7,10 +7,12 @@ import re
 import sys
 import urllib.error
 import urllib.request
+from typing import Any
 
 OWNER = "Eli-Mira"
 API_URL = f"https://api.github.com/users/{OWNER}/repos"
 USER_AGENT = "Eli-Mira-Profile-Sync"
+MAX_PAGES = 50
 
 MAIN_PROJECTS = [
     "novara-platform",
@@ -22,7 +24,7 @@ MAIN_PROJECTS = [
 ]
 
 
-def fetch_repos(token: str) -> list[dict]:
+def fetch_repos(token: str) -> list[dict[str, Any]]:
     """Return every public repo for OWNER, following GitHub pagination."""
     headers = {
         "Accept": "application/vnd.github+json",
@@ -31,9 +33,8 @@ def fetch_repos(token: str) -> list[dict]:
     if token:
         headers["Authorization"] = f"Bearer {token}"
 
-    repos: list[dict] = []
-    page = 1
-    while True:
+    repos: list[dict[str, Any]] = []
+    for page in range(1, MAX_PAGES + 1):
         req = urllib.request.Request(f"{API_URL}?per_page=100&page={page}", headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=15) as resp:
@@ -49,7 +50,8 @@ def fetch_repos(token: str) -> list[dict]:
             return repos
 
         repos.extend(item for item in data if isinstance(item, dict))
-        page += 1
+
+    raise RuntimeError(f"GitHub API pagination did not finish within {MAX_PAGES} pages")
 
 
 def main() -> int:

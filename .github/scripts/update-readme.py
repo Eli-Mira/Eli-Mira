@@ -8,6 +8,10 @@ import sys
 import urllib.error
 import urllib.request
 
+OWNER = "Eli-Mira"
+API_URL = f"https://api.github.com/users/{OWNER}/repos"
+USER_AGENT = "Eli-Mira-Profile-Sync"
+
 MAIN_PROJECTS = [
     "novara-platform",
     "erp-medical-dms",
@@ -19,42 +23,56 @@ MAIN_PROJECTS = [
 
 
 def fetch_repos(token: str) -> list[dict]:
-    url = "https://api.github.com/user/repos?per_page=100&sort=updated"
-    req = urllib.request.Request(
-        url,
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Accept": "application/vnd.github+json",
-            "User-Agent": "Eli-Mira-Profile-Sync",
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            return data if isinstance(data, list) else []
-    except (urllib.error.URLError, urllib.error.HTTPError, json.JSONDecodeError, OSError) as exc:
-        print(f"Skipping README update due to GitHub API error: {exc}", file=sys.stderr)
-        return []
+    """Return every public repo for OWNER, following GitHub pagination."""
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": USER_AGENT,
+    }
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    repos: list[dict] = []
+    page = 1
+    while True:
+        req = urllib.request.Request(f"{API_URL}?per_page=100&page={page}", headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+        except (OSError, ValueError) as exc:
+            # URLError/HTTPError are OSError; JSON and UTF-8 errors are ValueError.
+            raise RuntimeError(f"GitHub API request failed: {exc}") from exc
+
+        if not isinstance(data, list):
+            raise RuntimeError("GitHub API returned an unexpected response")
+
+        if not data:
+            return repos
+
+        repos.extend(item for item in data if isinstance(item, dict))
+        page += 1
 
 
 def main() -> int:
     token = os.environ.get("GITHUB_TOKEN", "").strip()
-    if not token:
-        print("No GITHUB_TOKEN provided; skipping update.")
-        return 0
 
-    repos = fetch_repos(token)
-    if not repos:
-        return 0
+    try:
+        repos = fetch_repos(token)
+    except RuntimeError as exc:
+        print(exc, file=sys.stderr)
+        return 1
 
-    by_name = {r.get("name"): r for r in repos if isinstance(r, dict) and not r.get("private")}
+    by_name = {
+        repo["name"]: repo
+        for repo in repos
+        if isinstance(repo.get("name"), str) and not repo.get("private")
+    }
     project_lines = []
     for name in MAIN_PROJECTS:
         repo = by_name.get(name)
         if not repo:
             continue
-        desc = (repo.get("description") or "Software project").strip()
-        project_lines.append(f"- [{name}](https://github.com/Eli-Mira/{name}) — {desc}")
+        desc = " ".join((repo.get("description") or "Software project").split())
+        project_lines.append(f"- [{name}](https://github.com/{OWNER}/{name}) — {desc}")
 
     if not project_lines:
         print("No matching public showcase repos returned; leaving README untouched.")
@@ -67,16 +85,28 @@ def main() -> int:
         print(f"Failed to read README.md: {exc}", file=sys.stderr)
         return 1
 
-    pattern = r"(## Projects\n\n)(.*?)(\n## |\Z)"
-    replacement = r"\1" + "\n".join(project_lines) + r"\3"
-    new_content, count = re.subn(pattern, replacement, content, count=1, flags=re.DOTALL)
+    pattern = r"(## Projects\n\n)(.*?)(\n## |\n?\Z)"
 
-    if count == 0 or new_content == content:
+    def render(match: re.Match[str]) -> str:
+        # Function replacement keeps backslashes in repo descriptions literal.
+        return match.group(1) + "\n".join(project_lines) + match.group(3)
+
+    new_content, count = re.subn(pattern, render, content, count=1, flags=re.DOTALL)
+
+    if count == 0:
+        print("README.md has no '## Projects' section to update.", file=sys.stderr)
+        return 1
+
+    if new_content == content:
         print("No README changes needed.")
         return 0
 
-    with open("README.md", "w", encoding="utf-8", newline="\n") as f:
-        f.write(new_content)
+    try:
+        with open("README.md", "w", encoding="utf-8", newline="\n") as f:
+            f.write(new_content)
+    except OSError as exc:
+        print(f"Failed to write README.md: {exc}", file=sys.stderr)
+        return 1
 
     print(f"Updated {len(project_lines)} projects in README.md")
     return 0
